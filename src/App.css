@@ -1,0 +1,523 @@
+/* ============================================================
+   App.css — component styles
+   Signature element: the "stamp" badge marking a cast vote,
+   echoing a rubber ballot stamp; a dashed "stub" rule separates
+   the navbar from the page, like a torn ballot stub.
+   ============================================================ */
+
+/* ---------- Auth layout ---------- */
+
+.auth-layout {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 15% 10%, rgba(14, 107, 92, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(201, 162, 39, 0.1), transparent 45%),
+    var(--color-paper);
+}
+
+.auth-layout__container {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-layout__header {
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-layout__mark {
+  margin-bottom: 12px;
+  display: flex;
+  height: 48px;
+  width: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: var(--color-brand);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.auth-layout__title {
+  font-size: 26px;
+  color: var(--color-ink);
+}
+
+.auth-layout__subtitle {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.auth-layout__card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper-alt);
+  padding: 32px;
+  box-shadow: var(--shadow-soft);
+}
+
+.auth-layout__footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-ink-soft);
+}
+
+.auth-layout__footer a {
+  color: var(--color-brand);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.auth-layout__footer a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Button ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-body);
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--color-brand);
+  color: #fff;
+  box-shadow: var(--shadow-soft);
+}
+
+.btn--primary:not(:disabled):hover {
+  background: var(--color-brand-dark);
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--color-brand-dark);
+  border: 1px solid var(--color-brand);
+}
+
+.btn--outline:not(:disabled):hover {
+  background: var(--color-brand-light);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.btn--ghost:not(:disabled):hover {
+  background: rgba(27, 31, 42, 0.06);
+}
+
+.btn--danger {
+  background: var(--color-coral-light);
+  color: var(--color-coral-dark);
+}
+
+.btn--danger:not(:disabled):hover {
+  background: #f6d9d5;
+}
+
+/* ---------- Input ---------- */
+
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.field__label {
+  margin-bottom: 6px;
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.field__control {
+  position: relative;
+}
+
+.field__icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-ink-faint);
+  display: flex;
+}
+
+.field__input {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-paper-alt);
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--color-ink);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__input--with-icon {
+  padding-left: 38px;
+}
+
+.field__input:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-light);
+}
+
+/* ---------- Google button ---------- */
+
+.google-btn svg {
+  flex-shrink: 0;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(246, 244, 239, 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 2px dashed var(--color-line-strong);
+}
+
+.navbar__inner {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navbar__mark {
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  background: var(--color-brand);
+  color: #fff;
+}
+
+.navbar__name {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.navbar__user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.navbar__user-text {
+  display: none;
+  text-align: right;
+  line-height: 1.25;
+}
+
+.navbar__user-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.navbar__user-email {
+  font-size: 12px;
+  color: var(--color-ink-faint);
+}
+
+.navbar__avatar {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-line-strong);
+  object-fit: cover;
+}
+
+.navbar__avatar-fallback {
+  display: flex;
+  height: 36px;
+  width: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-brand-light);
+  color: var(--color-brand-dark);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.navbar__logout-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .navbar__user-text {
+    display: block;
+  }
+  .navbar__logout-label {
+    display: inline;
+  }
+}
+
+/* ---------- Poll card ---------- */
+
+.poll-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper-alt);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.poll-card__header {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.poll-card__question {
+  font-size: 17px;
+  color: var(--color-ink);
+}
+
+.poll-card__delete {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  color: var(--color-coral);
+  transition: background-color 0.15s ease;
+}
+
+.poll-card__delete:hover {
+  background: var(--color-coral-light);
+}
+
+.poll-card__meta {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--color-ink-faint);
+}
+
+.poll-card__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poll-option {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line-strong);
+  padding: 11px 14px;
+  text-align: left;
+  font-size: 14px;
+  background: var(--color-paper-alt);
+  transition: border-color 0.15s ease;
+}
+
+.poll-option:not(:disabled):hover {
+  border-color: var(--color-brand);
+}
+
+.poll-option:disabled {
+  cursor: not-allowed;
+}
+
+.poll-option__fill {
+  position: absolute;
+  inset: 0;
+  right: auto;
+  background: var(--color-brand-light);
+  transition: width 0.3s ease;
+}
+
+.poll-option__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.poll-option__text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-ink);
+}
+
+.poll-option__stats {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+/* The stamp — signature element marking the option the user picked */
+.poll-option__stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  width: 20px;
+  border-radius: 50%;
+  border: 1.5px dashed var(--color-brand);
+  color: var(--color-brand);
+  transform: rotate(-8deg);
+  flex-shrink: 0;
+}
+
+.poll-card__total {
+  margin-top: 12px;
+  text-align: right;
+  font-size: 12px;
+  color: var(--color-ink-faint);
+}
+
+/* ---------- Create poll form ---------- */
+
+.create-poll {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-line);
+  background: var(--color-paper-alt);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+
+.create-poll__title {
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: var(--color-ink);
+}
+
+.create-poll__options-label {
+  margin-bottom: 6px;
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-soft);
+}
+
+.create-poll__options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.create-poll__option-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.create-poll__option-input {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-line-strong);
+  background: var(--color-paper-alt);
+  padding: 11px 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.create-poll__option-input:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-light);
+}
+
+.create-poll__remove-option {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  border-radius: var(--radius-sm);
+  padding: 8px;
+  color: var(--color-ink-faint);
+}
+
+.create-poll__remove-option:hover {
+  background: rgba(27, 31, 42, 0.06);
+}
+
+.create-poll__add-option {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-brand);
+}
+
+.create-poll__add-option:hover {
+  color: var(--color-brand-dark);
+}
+
+.create-poll__submit {
+  margin-top: 20px;
+}
+
+/* ---------- Protected route loading state ---------- */
+
+.route-loading {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-paper);
+  color: var(--color-brand);
+}
