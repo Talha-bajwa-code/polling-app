@@ -46,11 +46,14 @@ export default function GoogleButton({
         </svg>
       }
     >
-      {/* 
-        Agar children pass kiya hai (jaise "Sign in with Google") to wo dikhega,
-        warna default static English fallback text show hoga.
-      */}
-      {children || (loading ? "Connecting..." : "Continue with Google")}
+     <span style={{ 
+  color: '#000000', 
+  opacity: 1, 
+  fontWeight: '700', 
+  display: 'inline-block' 
+}}>
+  {children || (loading ? "Connecting..." : "Continue with Google")}
+</span>
     </Button>
   );
 }
